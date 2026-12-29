@@ -47,11 +47,12 @@ Além de pastas, lugares, discos e mídias, o tema desenha estes aplicativos:
 
 | Grupo | Ícones |
 |---|---|
-| Internet | Firefox, Chrome, Discord, YouTube, GitHub Desktop, qBittorrent, KDE Connect, navegador genérico |
-| Jogos | Steam, Lutris, Faugus, GOverlay |
+| Internet | Firefox, Chrome, Chromium, Discord, YouTube, GitHub Desktop, qBittorrent, KDE Connect, navegador genérico |
+| Jogos | Steam, Heroic, Lutris, Faugus, GOverlay, Wine / Protontricks, Winetricks |
 | Som e vídeo | Spotify, mpv, Haruna, controle de volume (pavucontrol e KMix) |
-| Texto e código | VS Code / Code OSS / VSCodium, Kate, KWrite, Vim |
-| Sistema | CachyOS Hello, KWallet Manager, Partition Manager e GParted, Configurações, Monitor do Sistema, Discover, Octopi, Konsole, Alacritty, Kitty e Yakuake |
+| Texto e código | VS Code / Code OSS / VSCodium, Kate, KWrite, Vim, Micro, Meld |
+| CachyOS | CachyOS Hello, Kernel Manager, SchedExt, Cachy-Update, Assistente Btrfs, Limine-snapper |
+| Sistema | KWallet Manager, Partition Manager e GParted, Configurações, Monitor do Sistema, btop, Discover, Octopi, Konsole, Alacritty, Kitty e Yakuake |
 | Utilitários | Dolphin, Ark, KCalc, Spectacle, Gwenview, Okular, Ajuda |
 | Avulsos | `linux` e `windows`, para usar em atalhos seus |
 
@@ -113,5 +114,10 @@ Testado no Plasma 6.8. O estilo dos programas é o Breeze.
 ## Licença
 
 Código: GPL-3.0-or-later ([LICENSE](LICENSE)). Wallpapers: CC-BY-SA-4.0. Fontes: SIL OFL 1.1 (Share Tech Mono e VT323) e BSD (IBM 3270).
+
+Os ícones de Firefox, Chrome, Chromium, Discord, Spotify, YouTube, GitHub, Steam, VS Code, Linux, Windows, KDE Connect, KWallet,
+Partition Manager, GOverlay, Faugus, Vim, controle de volume, qBittorrent, Kate, CachyOS, Kernel Manager, SchedExt,
+Cachy-Update, Btrfs, Limine-snapper, btop, Heroic, Wine, Winetricks, Micro e Meld foram gerados com Astra 6.3 e
+convertidos para a paleta do tema. Os demais são desenhados por código, em `gen/icons.py`.
 
 Os nomes e logotipos dos programas nos ícones pertencem aos seus donos.

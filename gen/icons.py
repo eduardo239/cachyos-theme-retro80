@@ -289,6 +289,7 @@ IMPORTED = {
     "faugus-launcher": "io.github.Faugus.faugus-launcher", "vim": "gvim", "kate": "org.kde.kate",
     "pavucontrol": "org.pulseaudio.pavucontrol multimedia-volume-control kmix org.kde.kmix",
     "cachyos": "org.cachyos.hello distributor-logo-cachyos",
+    "chromium": "chromium-browser org.chromium.Chromium", "com.heroicgameslauncher.hgl": "heroic", "org.gnome.Meld": "meld", "cachy-update-blue": "cachy-update",
 }
 for file in sorted((ROOT / "gen/arte").glob("*.txt")):
     drawing = grid(file.read_text())

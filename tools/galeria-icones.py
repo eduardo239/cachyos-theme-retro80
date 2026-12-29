@@ -11,11 +11,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from gen.palette import C, ICONS, OUT, ROOT, SHOTS
 
 APPS = {
-    "firefox": "Firefox", "google-chrome": "Chrome", "discord": "Discord", "spotify": "Spotify", "youtube": "YouTube",
+    "firefox": "Firefox", "google-chrome": "Chrome", "chromium": "Chromium", "discord": "Discord", "spotify": "Spotify", "youtube": "YouTube",
     "github": "GitHub", "steam": "Steam", "lutris": "Lutris", "faugus-launcher": "Faugus", "goverlay": "GOverlay",
-    "vscode": "VS Code", "kate": "Kate", "kwrite": "KWrite", "vim": "Vim", "qbittorrent": "qBittorrent",
+    "com.heroicgameslauncher.hgl": "Heroic", "wine": "Wine", "winetricks": "Winetricks",
+    "vscode": "VS Code", "kate": "Kate", "kwrite": "KWrite", "vim": "Vim", "micro": "Micro", "org.gnome.Meld": "Meld", "qbittorrent": "qBittorrent",
     "mpv": "mpv", "haruna": "Haruna", "pavucontrol": "Volume", "kdeconnect": "KDE Connect", "kwalletmanager": "KWallet",
-    "partitionmanager": "Partições", "cachyos": "CachyOS", "linux": "Linux", "windows": "Windows", "konsole": "Konsole",
+    "partitionmanager": "Partições", "cachyos": "CachyOS",
+    "org.cachyos.KernelManager": "Kernel Manager", "org.cachyos.scx-manager": "SchedExt", "cachy-update-blue": "Cachy-Update",
+    "btrfs-assistant": "Btrfs", "LimineSnapperSync": "Limine-Snapper", "btop": "btop",
+    "linux": "Linux", "windows": "Windows", "konsole": "Konsole",
     "dolphin": "Dolphin", "systemsettings": "Configurações", "ksysguard": "Monitor", "kcalc": "KCalc", "spectacle": "Spectacle",
     "gwenview": "Gwenview", "ark": "Ark", "okular": "Okular", "plasmadiscover": "Discover", "web-browser": "Navegador",
     "help-browser": "Ajuda",

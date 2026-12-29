@@ -39,7 +39,10 @@ def color_scheme():
         "KDE": dict(contrast=4),
         "WM": dict(activeBackground=rgb(C["brand"]), activeBlend=rgb(C["on_brand"]), activeForeground=rgb(C["on_brand"]),
                    inactiveBackground=rgb(C["deep"]), inactiveBlend=rgb(C["text"]), inactiveForeground=rgb(C["text"]))}
-    write(f"color-schemes/{SCHEME}.colors", ini(colors))
+    # o Breeze pinta o fundo da barra de menus com as cores de foco e de ponteiro, e o texto com a de seleção
+    apps = {name: dict(values, DecorationFocus=rgb(C["focus"]), DecorationHover=rgb(C["select"])) if name.startswith("Colors:") else values
+            for name, values in colors.items()}
+    write(f"color-schemes/{SCHEME}.colors", ini(apps))
     # no Plasma o destaque é o fósforo aceso, usado nas bordas e nos medidores
     colors["Colors:Selection"] = selection(C["brand"], C["hot"], C["on_brand"])
     write(f"plasma/desktoptheme/{STYLE}/colors", ini(colors))

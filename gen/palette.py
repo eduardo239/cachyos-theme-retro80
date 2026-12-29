@@ -20,6 +20,7 @@ LIVE = "org.cosretro80.mesa"
 C = dict(
     brand="#6bd968", on_brand="#07120a",    # o fósforo aceso: seleção, títulos, foco
     select="#28653a", on_select="#f2ffee",  # seleção nos programas: alguns mantêm o texto claro sobre ela
+    focus="#2e7d42",                        # menu aberto e contorno de foco nos programas, também sob texto claro
     hot="#9bf08f", soft="#c9f7bd",          # mais claros, para texto em destaque
     dim="#2f6b3a", deep="#1a3822",          # fósforo quase apagado: contornos e janelas inativas
     text="#b9ecb0", muted="#7fb07c",
@@ -76,7 +77,7 @@ def contrast(a, b):
 
 def check():
     """Interrompe se algum texto ficar abaixo de 4.5:1 (WCAG AA)."""
-    pairs = [(C["on_brand"], C["brand"]), (C["text"], C["deep"]), (C["on_select"], C["select"]), (C["text"], C["select"])]
+    pairs = [(C["on_brand"], C["brand"]), (C["text"], C["deep"]), (C["on_select"], C["select"]), (C["on_select"], C["focus"]), (C["text"], C["select"])]
     for fg in ("text", "muted", "hot", "teal", "red", "orange", "yellow"):
         pairs += [(C[fg], C[bg]) for bg in ("window", "window_alt", "view", "button", "tooltip")]
     bad = [(a, b, round(contrast(a, b), 2)) for a, b in pairs if contrast(a, b) < 4.5]
