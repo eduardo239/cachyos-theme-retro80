@@ -79,6 +79,22 @@ Os demais vêm do Breeze Dark ou do próprio programa. Se o painel continuar com
 `./fontes.sh` aplica e `./fontes.sh --remove` volta às que você usava. São **Share Tech Mono** na interface,
 **VT323** nos títulos das janelas e **IBM 3270** no terminal. As três vêm em `fonts/`, com as licenças.
 
+### Steam (opcional)
+
+![Steam](screenshots/steam.png)
+
+Feche o Steam (Steam > Sair) e rode:
+
+```sh
+steam/tema-steam.py            # aplica
+steam/tema-steam.py --remove   # devolve o original
+```
+
+Troca as cores, os cantos e a fonte (Share Tech Mono, instalada por `./fontes.sh`) da biblioteca, dos menus, das
+configurações e do chat. Só os arquivos CSS da interface são alterados, e os originais ficam guardados. Loja,
+comunidade e perfis são páginas da internet e continuam com as cores normais. Quando o Steam se atualiza, ele pode
+trazer as cores antigas de volta: é só rodar o script de novo. Não é um recurso oficial do Steam.
+
 ### Tela de boot (opcional, com sudo)
 
 ```sh
