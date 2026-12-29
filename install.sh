@@ -22,6 +22,9 @@ for part in color-schemes konsole plasma aurorae wallpapers icons sounds; do
     cp -r --remove-destination "theme/$part" "$data/"
 done
 cp -r theme/config/. "$config/"
+mkdir -p "$data/mime/packages"
+cp theme/mime/packages/cos-retro-80-terraform.xml "$data/mime/packages/"   # faz o sistema reconhecer arquivos .tf
+update-mime-database "$data/mime"
 ./fontes.sh --konsole
 echo "COS Retro 80 instalado em $data"
 

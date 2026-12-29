@@ -6,6 +6,7 @@ listras dos micros de 8 bits.
 ![Área de trabalho](screenshots/animado.png)
 ![Janelas](screenshots/area-de-trabalho.png)
 ![Menu e terminal](screenshots/menu.png)
+![Janelas](screenshots/janelas.png)
 
 ## Instalar
 
@@ -41,7 +42,7 @@ O tema global já ativa cores, estilo do Plasma, bordas das janelas, ícones, cu
 
 ### Ícones
 
-![Ícones de aplicativos](screenshots/icones.png)
+![Ícones de aplicativos e de arquivos](screenshots/icones.png)
 
 Além de pastas, lugares, discos e mídias, o tema desenha estes aplicativos:
 
@@ -55,6 +56,20 @@ Além de pastas, lugares, discos e mídias, o tema desenha estes aplicativos:
 | Sistema | KWallet Manager, Partition Manager e GParted, Configurações, Monitor do Sistema, btop, Discover, Octopi, Konsole, Alacritty, Kitty e Yakuake |
 | Utilitários | Dolphin, Ark, KCalc, Spectacle, Gwenview, Okular, Ajuda |
 | Avulsos | `linux` e `windows`, para usar em atalhos seus |
+
+E estes tipos de arquivo, com versões próprias para a lista do Dolphin (16 e 22 px):
+
+![Arquivos no Dolphin](screenshots/arquivos.png)
+
+| Tipo | Arquivos |
+|---|---|
+| Texto | `.txt`, `.log` e textos sem ícone próprio |
+| Dados | `.csv`, `.tsv`, `.json`, `.yaml`, `.toml` |
+| Código | Python, shell (inclusive fish) e Terraform (`.tf`, `.tfvars`) |
+| Compactados | `.zip`, `.7z`, `.rar`, `.tar`, `.gz`, `.xz`, `.zst` e semelhantes |
+
+O Linux não reconhece arquivos `.tf`, então o instalador cadastra esse tipo só para o seu usuário. Eles continuam
+abrindo nos editores de texto, e o `./uninstall.sh` desfaz o cadastro.
 
 Os demais vêm do Breeze Dark ou do próprio programa. Se o painel continuar com um ícone antigo depois de instalar:
 `systemctl --user restart plasma-plasmashell`.
@@ -106,7 +121,7 @@ existir com esse nome. Se o programa usa mais de um nome, acrescente os outros e
 
 `python3 tools/galeria-icones.py` refaz a galeria de ícones.
 
-`FONTES=1 tools/preview.sh` e `FONTES=1 tools/preview.sh animado` refazem as capturas num Plasma isolado, sem tocar na
+`FONTES=1 tools/preview.sh`, com `animado` ou `arquivos` no fim para as outras telas, refaz as capturas num Plasma isolado, sem tocar na
 sua sessão.
 
 Testado no Plasma 6.8. O estilo dos programas é o Breeze.
@@ -117,7 +132,7 @@ Código: GPL-3.0-or-later ([LICENSE](LICENSE)). Wallpapers: CC-BY-SA-4.0. Fontes
 
 Os ícones de Firefox, Chrome, Chromium, Discord, Spotify, YouTube, GitHub, Steam, VS Code, Linux, Windows, KDE Connect, KWallet,
 Partition Manager, GOverlay, Faugus, Vim, controle de volume, qBittorrent, Kate, CachyOS, Kernel Manager, SchedExt,
-Cachy-Update, Btrfs, Limine-snapper, btop, Heroic, Wine, Winetricks, Micro e Meld foram gerados com Astra 6.3 e
-convertidos para a paleta do tema. Os demais são desenhados por código, em `gen/icons.py`.
+Cachy-Update, Btrfs, Limine-snapper, btop, Heroic, Wine, Winetricks, Micro e Meld, e os
+de tipos de arquivo em tamanho grande, foram gerados com Astra 6.3 e convertidos para a paleta do tema. Os demais são desenhados por código, em `gen/icons.py`.
 
 Os nomes e logotipos dos programas nos ícones pertencem aos seus donos.

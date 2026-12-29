@@ -9,7 +9,7 @@ ToolbarDefault=22
 SmallDefault=16
 PanelDefault=48
 DialogDefault=32
-Directories=places/16,places/22,places/scalable,apps/16,apps/22,apps/scalable,devices/16,devices/22,devices/scalable
+Directories=places/16,places/22,places/scalable,apps/16,apps/22,apps/scalable,devices/16,devices/22,devices/scalable,mimetypes/16,mimetypes/22,mimetypes/scalable
 
 [places/16]
 Context=Places
@@ -48,6 +48,16 @@ Context=Devices
 Size=22
 Type=Fixed
 
+[mimetypes/16]
+Context=MimeTypes
+Size=16
+Type=Fixed
+
+[mimetypes/22]
+Context=MimeTypes
+Size=22
+Type=Fixed
+
 [apps/scalable]
 Context=Applications
 Size=64
@@ -57,6 +67,13 @@ Type=Scalable
 
 [devices/scalable]
 Context=Devices
+Size=64
+MinSize=32
+MaxSize=512
+Type=Scalable
+
+[mimetypes/scalable]
+Context=MimeTypes
 Size=64
 MinSize=32
 MaxSize=512

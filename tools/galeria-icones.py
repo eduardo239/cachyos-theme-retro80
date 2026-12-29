@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta screenshots/icones.png com os ícones de aplicativos do tema. Rode depois de python3 build.py icons."""
+"""Monta screenshots/icones.png com os ícones de aplicativos e de tipos de arquivo do tema. Rode depois de python3 build.py icons."""
 import subprocess
 import sys
 from io import BytesIO
@@ -24,12 +24,18 @@ APPS = {
     "gwenview": "Gwenview", "ark": "Ark", "okular": "Okular", "plasmadiscover": "Discover", "web-browser": "Navegador",
     "help-browser": "Ajuda",
 }
+FILES = {
+    "text-plain": "Texto", "text-csv": "CSV", "application-json": "JSON", "application-yaml": "YAML", "application-toml": "TOML",
+    "text-x-python": "Python", "text-x-shellscript": "Shell", "text-x-terraform": "Terraform", "package-x-generic": "Compactado",
+}
 COLS, CELL, TALL, SIZE = 9, 144, 144, 96
 font = ImageFont.truetype(str(ROOT / "fonts/share-tech-mono/ShareTechMono-Regular.ttf"), 16)
-sheet = Image.new("RGB", (COLS * CELL, -(-len(APPS) // COLS) * TALL + 16), "#0a120c")
+sheet = Image.new("RGB", (COLS * CELL, (-(-len(APPS) // COLS) + -(-len(FILES) // COLS)) * TALL + 16), "#0a120c")
 draw = ImageDraw.Draw(sheet)
-for i, (name, label) in enumerate(APPS.items()):
-    svg = OUT / f"icons/{ICONS}/apps/scalable/{name}.svg"
+start = -(-len(APPS) // COLS) * COLS   # os tipos de arquivo começam numa linha nova
+cells = [(i, "apps", *item) for i, item in enumerate(APPS.items())] + [(start + i, "mimetypes", *item) for i, item in enumerate(FILES.items())]
+for i, kind, name, label in cells:
+    svg = OUT / f"icons/{ICONS}/{kind}/scalable/{name}.svg"
     icon = Image.open(BytesIO(subprocess.run(["rsvg-convert", "-w", str(SIZE), "-h", str(SIZE), svg], check=True, capture_output=True).stdout))
     x, y = i % COLS * CELL + CELL // 2, i // COLS * TALL + 16
     sheet.paste(icon, (x - SIZE // 2, y), icon)

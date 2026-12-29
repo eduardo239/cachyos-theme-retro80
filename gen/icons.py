@@ -300,6 +300,58 @@ for file in sorted((ROOT / "gen/arte").glob("*.txt")):
                 table[name] = Px(drawing.shape[1], drawing.shape[0]).stamp(0, 0, drawing)
 
 
+# Tipos de arquivo: a folha grande vem de gen/arte/arquivos; a pequena (16 e 22 px) é desenhada aqui, com um símbolo de 9 px de largura.
+tar = " ".join(f"application-x-{k}-compressed-tar" for k in "brotli bzip bzip1 bzip2 bzip3 lrzip lz4 lzip lzma rzip xz zstd".split())
+FILES = {   # nome: (símbolo pequeno, nomes MIME com '-' no lugar da '/')
+    "text": ("DDDDDD...|.........|DDDDDDDDD|.........|DDDDD....|.........|DDDDDDDD.",
+             "text-plain text-x-generic text-x-log text-x-readme text-x-copying text-x-authors text-x-credits text-x-changelog text-x-install"),
+    "csv": ("KKKKKKKKK|KGKGGGKGK|KKKKKKKKK|K.K...K.K|KKKKKKKKK|K.K...K.K|KKKKKKKKK",
+            "text-csv text-csv-schema text-tab-separated-values"),
+    "json": ("..DD.DD..|.DD...DD.|.DD...DD.|DD.....DD|.DD...DD.|.DD...DD.|..DD.DD..",
+             "application-json application-json5 application-ld+json application-schema+json application-geo+json application-har+json "
+             "application-jrd+json application-json-patch+json application-spdx+json application-vnd.cyclonedx+json"),
+    "python": ("..DDDD...|..DLDD...|.....D...|DDDDDDOOO|DDDOOOOOO|DD.O.....|...OOLO..|...OOOO..",
+               "text-x-python text-x-python2 text-x-python3 application-x-python-bytecode"),
+    "shell": ("KKKKKKKKK|KGKKKKKKK|KKGKKKKKK|KKKGKKKKK|KKGKKKKKK|KGKKGGGKK|KKKKKKKKK",
+              "text-x-shellscript application-x-shellscript text-x-script application-x-executable-script application-x-fishscript application-x-powershell"),
+    "terraform": ("MM.......|MM.DDD.MM|MM.DDD.MM|...DDD.MM|.........|...DDD...|...DDD...|...DDD...",
+                  "text-x-terraform application-x-terraform"),
+    "toml": ("DD.....DD|D..KKK..D|D...K...D|D...K...D|D...K...D|D...K...D|DD.....DD", "application-toml text-x-toml"),
+    "yaml": ("OO.DDDDDD|.........|.OO.DDDDD|.........|..OO.DDDD|.........|..OO.DDDD",
+             "application-yaml application-x-yaml text-yaml text-x-yaml application-raml+yaml application-buildstream+yaml"),
+    "archive": ("..DD.....|...DD....|..DD.....|...DD....|..DD.....|.KKKK....|.KYYK....|.KYYK....|.KKKK....|...DD....|..DD.....|...DD....|..DD.....|...DD....|..DD.....",
+                "package-x-generic application-zip application-gzip application-x-gzip application-zstd application-zlib application-vnd.rar "
+                "application-x-rar application-x-7z-compressed application-x-tar application-x-tarz application-x-tzo application-x-ustar "
+                "application-x-compressed-tar application-x-xz application-x-lz4 application-x-lzip application-x-lrzip application-x-lzma "
+                "application-x-lzop application-x-lha application-x-bzip application-x-bzip1 application-x-bzip2 application-vnd.bzip3 "
+                "application-x-brotli application-x-compress application-x-cpio application-x-archive application-x-ar application-x-arj "
+                f"application-x-arc application-x-ace application-x-zoo application-x-rzip application-vnd.ms-cab-compressed {tar}"),
+}
+# O Linux não conhece o Terraform: sem este cadastro, um .tf é tratado como texto comum. Continua abrindo nos editores de texto.
+TERRAFORM = """<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/x-terraform">
+    <comment>Terraform configuration</comment>
+    <comment xml:lang="pt_BR">Configuração do Terraform</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.tf"/>
+    <glob pattern="*.tfvars"/>
+    <glob pattern=".terraform.lock.hcl"/>
+  </mime-type>
+</mime-info>
+"""
+
+
+def sheet(symbol, px):
+    """Folha de 16px com o canto dobrado, centrada em px."""
+    p = Px(px)
+    x = y = (px - 16) // 2
+    p.rect(x + 2, y, 12, 16, "L").rect(x + 2, y + 15, 12, 1, "G").rect(x + 13, y + 4, 1, 11, "M")
+    p.rect(x + 11, y, 3, 3, ".").rect(x + 11, y, 1, 3, "G").rect(x + 12, y + 1, 1, 2, "G").rect(x + 13, y + 2, 1, 1, "G")
+    p.rect(x + 10, y, 1, 4, "D").rect(x + 10, y + 3, 4, 1, "D")
+    return p.stamp(x + 3, y + (0 if symbol.count("|") > 9 else 5), symbol.replace("|", "\n"))   # o zíper vai de ponta a ponta
+
+
 def trash(full):
     p = Px(32)
     if full:
@@ -342,6 +394,13 @@ def build():
     for kind, table in (("apps", APPS), ("devices", DEVICES)):
         for name, p in table.items():
             write(f"{base}/{kind}/scalable/{name}.svg", p.svg(64))
+    for kind, (symbol, names) in FILES.items():
+        art = (ROOT / f"gen/arte/arquivos/{kind}.txt").read_text()
+        for name in names.split():
+            write(f"{base}/mimetypes/scalable/{name}.svg", Px(32).stamp(0, 0, art).svg(64))
+            for px in (16, 22):
+                write(f"{base}/mimetypes/{px}/{name}.svg", sheet(symbol, px).svg())
+    write("mime/packages/cos-retro-80-terraform.xml", TERRAFORM)
     for kind, table in (("apps", APP_SYMBOLS), ("devices", DEVICE_SYMBOLS)):
         for symbol, names in table.items():
             for name in names.split():
@@ -355,8 +414,9 @@ def build():
                            Example="folder", FollowsColorScheme="true", DesktopDefault=64, ToolbarDefault=22, SmallDefault=16,
                            PanelDefault=48, DialogDefault=32,
                            Directories="places/16,places/22,places/scalable,apps/16,apps/22,apps/scalable,"
-                                       "devices/16,devices/22,devices/scalable"),
+                                       "devices/16,devices/22,devices/scalable,mimetypes/16,mimetypes/22,mimetypes/scalable"),
         "places/16": fixed(16), "places/22": fixed(22), "places/scalable": scal("Places", 32),
         "apps/16": fixed(16, "Applications"), "apps/22": fixed(22, "Applications"),
         "devices/16": fixed(16, "Devices"), "devices/22": fixed(22, "Devices"),
-        "apps/scalable": scal("Applications", 16), "devices/scalable": scal("Devices", 32)}))
+        "mimetypes/16": fixed(16, "MimeTypes"), "mimetypes/22": fixed(22, "MimeTypes"),
+        "apps/scalable": scal("Applications", 16), "devices/scalable": scal("Devices", 32), "mimetypes/scalable": scal("MimeTypes", 32)}))

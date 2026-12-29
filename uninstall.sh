@@ -19,5 +19,9 @@ if [[ "$(kreadconfig6 --file kdeglobals --group Sounds --key Theme)" == cos-retr
     else kwriteconfig6 --file kdeglobals --group Sounds --key Theme --delete; fi
 fi
 rm -f -- "$config/cos-retro-80-sons-anteriores"
+if [[ -f $data/mime/packages/cos-retro-80-terraform.xml ]]; then
+    rm -- "$data/mime/packages/cos-retro-80-terraform.xml"
+    update-mime-database "$data/mime"
+fi
 if command -v code >/dev/null; then code --uninstall-extension cosretro80.cos-retro-80-theme >/dev/null 2>&1 || true; fi
 echo "COS Retro 80 removido."

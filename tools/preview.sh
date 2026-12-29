@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Abre um Plasma real num KWin invisível, com perfil descartável, e fotografa o tema.
-# Não toca na sua configuração. Uso: tools/preview.sh [estatico|animado|maximizada]
+# Não toca na sua configuração. Uso: tools/preview.sh [estatico|animado|maximizada|arquivos]
 # Com FONTES=1, usa as fontes do tema; com LARGURA=2560, a tela é 21:9; com SHOTS=pasta, grava as capturas nela.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/.."
@@ -13,6 +13,14 @@ cp -r "$theme"/config/. "$tmp/config/"; mkdir -p "$tmp/home/.config"; ln -s "$tm
 mkdir -p "$tmp"/home/{Documentos,Downloads,Imagens,Músicas,Vídeos,Projetos}
 printf 'XDG_DOCUMENTS_DIR="$HOME/Documentos"\nXDG_DOWNLOAD_DIR="$HOME/Downloads"\nXDG_PICTURES_DIR="$HOME/Imagens"\nXDG_MUSIC_DIR="$HOME/Músicas"\nXDG_VIDEOS_DIR="$HOME/Vídeos"\nXDG_DESKTOP_DIR="%s/mesa"\n' "$tmp" > "$tmp/config/user-dirs.dirs"
 printf '[Desktop Entry]\nDefaultProfile=COSRetro80.profile\n' > "$tmp/config/konsolerc"
+mkdir -p "$tmp/data/mime"; cp -r "$theme/mime/packages" "$tmp/data/mime/"; update-mime-database "$tmp/data/mime" >/dev/null 2>&1
+if [[ $mode == arquivos ]]; then   # uma pasta em ícones e outra em lista, lado a lado
+    printf '[General]\nGlobalViewProps=false\n' > "$tmp/config/dolphinrc"
+    for dir in Projetos Documentos; do
+        for file in leia-me.txt dados.csv dados.json script.py instalar.sh main.tf config.toml servico.yaml backup.zip pacote.tar.gz; do echo exemplo > "$tmp/home/$dir/$file"; done
+    done
+    printf '[Dolphin]\nViewMode=1\n' > "$tmp/home/Documentos/.directory"
+fi
 # serviços que não fazem sentido numa sessão de teste
 for name in org.kde.kdeconnect org.kde.secretservicecompat org.kde.kwalletd6; do
     printf '[D-BUS Service]\nName=%s\nExec=/bin/false\n' "$name" > "$tmp/data/dbus-1/services/$name.service"
@@ -28,6 +36,7 @@ qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
 sleep 3
 shot() { spectacle -b -n -f -o "$shots/\$1.png"; sleep 2; }
 if [ "$mode" = animado ]; then shot animado; exit; fi
+if [ "$mode" = arquivos ]; then dolphin --new-window --split "$tmp/home/Projetos" "$tmp/home/Documentos" & sleep 4; shot arquivos; exit; fi
 dolphin --new-window "$tmp/home" & sleep 3
 shot area-de-trabalho
 if [ "$mode" = maximizada ]; then

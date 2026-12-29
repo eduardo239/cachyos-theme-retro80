@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/x-terraform">
+    <comment>Terraform configuration</comment>
+    <comment xml:lang="pt_BR">Configuração do Terraform</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.tf"/>
+    <glob pattern="*.tfvars"/>
+    <glob pattern=".terraform.lock.hcl"/>
+  </mime-type>
+</mime-info>
