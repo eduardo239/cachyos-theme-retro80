@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "aurorae",
+    "KPlugin": {
+        "Id": "COSRetro80",
+        "Name": "COS Retro 80",
+        "Version": "1.0.0",
+        "License": "GPL-3.0-or-later",
+        "EnabledByDefault": true,
+        "Authors": [
+            {
+                "Name": "COS Retro 80"
+            }
+        ]
+    }
+}

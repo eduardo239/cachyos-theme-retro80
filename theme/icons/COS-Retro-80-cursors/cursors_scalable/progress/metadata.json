@@ -1,0 +1,37 @@
+[
+    {
+        "filename": "progress-01.svg",
+        "hotspot_x": 2,
+        "hotspot_y": 2,
+        "nominal_size": 24,
+        "delay": 140
+    },
+    {
+        "filename": "progress-02.svg",
+        "hotspot_x": 2,
+        "hotspot_y": 2,
+        "nominal_size": 24,
+        "delay": 140
+    },
+    {
+        "filename": "progress-03.svg",
+        "hotspot_x": 2,
+        "hotspot_y": 2,
+        "nominal_size": 24,
+        "delay": 140
+    },
+    {
+        "filename": "progress-04.svg",
+        "hotspot_x": 2,
+        "hotspot_y": 2,
+        "nominal_size": 24,
+        "delay": 140
+    },
+    {
+        "filename": "progress-05.svg",
+        "hotspot_x": 2,
+        "hotspot_y": 2,
+        "nominal_size": 24,
+        "delay": 140
+    }
+]

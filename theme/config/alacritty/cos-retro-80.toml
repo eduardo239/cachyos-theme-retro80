@@ -1,0 +1,32 @@
+# Em alacritty.toml:  [general]  import = ["~/.config/alacritty/cos-retro-80.toml"]
+[colors.primary]
+background = "#08110b"
+foreground = "#b9ecb0"
+
+[colors.cursor]
+text = "#08110b"
+cursor = "#9bf08f"
+
+[colors.selection]
+text = "#07120a"
+background = "#6bd968"
+
+[colors.normal]
+black = "#152a1b"
+red = "#ff7361"
+green = "#6bd968"
+yellow = "#ffd35c"
+blue = "#6fb1e0"
+magenta = "#e58fb0"
+cyan = "#4fc4b8"
+white = "#b9ecb0"
+
+[colors.bright]
+black = "#5f8a62"
+red = "#ff9c8e"
+green = "#9bf08f"
+yellow = "#ffe394"
+blue = "#9accf0"
+magenta = "#f5b3cb"
+cyan = "#86e3d8"
+white = "#eaffe4"

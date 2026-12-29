@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "org.cosretro80.mesa",
+        "Name": "COS Retro 80 — Mesa de 1984",
+        "Description": "Mesa dos anos 80, animada",
+        "Icon": "computer",
+        "License": "GPL-3.0-or-later",
+        "Version": "1.0.0",
+        "Authors": [
+            {
+                "Name": "COS Retro 80"
+            }
+        ]
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell"
+}

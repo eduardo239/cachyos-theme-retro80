@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="298" viewBox="0 0 200 298" shape-rendering="crispEdges"><defs><style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#b9ecb0;stop-color:#b9ecb0}.ColorScheme-Background{color:#0c1710;stop-color:#0c1710}.ColorScheme-ViewBackground{color:#08110b;stop-color:#08110b}.ColorScheme-Highlight{color:#6bd968;stop-color:#6bd968}.ColorScheme-ButtonBackground{color:#152a1b;stop-color:#152a1b}.ColorScheme-NeutralText{color:#ff9d4d;stop-color:#ff9d4d}.ColorScheme-PositiveText{color:#6bd968;stop-color:#6bd968}</style></defs>
+<g transform="translate(0,0)"><g id="bar-inactive-topleft"><rect width="2" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.16" d="M0,0H2V2H0Z"/></g></g>
+<g transform="translate(0,6)"><g id="bar-inactive-top"><rect width="24" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.16" d="M0,0H24V2H0Z"/></g></g>
+<g transform="translate(0,12)"><g id="bar-inactive-topright"><rect width="2" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.16" d="M0,0H2V2H0Z"/></g></g>
+<g transform="translate(0,18)"><g id="bar-inactive-left"><rect width="2" height="24" fill="#000" fill-opacity="0"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.16" d="M0,0H2V24H0Z"/></g></g>
+<g transform="translate(0,46)"><g id="bar-inactive-center"><rect width="24" height="24" fill="#000" fill-opacity="0"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.16" d="M0,0H24V24H0Z"/></g></g>
+<g transform="translate(0,74)"><g id="bar-inactive-right"><rect width="2" height="24" fill="#000" fill-opacity="0"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.16" d="M0,0H2V24H0Z"/></g></g>
+<g transform="translate(0,102)"><g id="bar-inactive-bottomleft"><rect width="2" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.16" d="M0,0H2V2H0Z"/></g></g>
+<g transform="translate(0,108)"><g id="bar-inactive-bottom"><rect width="24" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.16" d="M0,0H24V2H0Z"/></g></g>
+<g transform="translate(0,114)"><g id="bar-inactive-bottomright"><rect width="2" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.16" d="M0,0H2V2H0Z"/></g></g>
+<g transform="translate(0,120)"><rect id="bar-inactive-hint-top-margin" width="0" height="0" fill="#f0f"/></g>
+<g transform="translate(0,125)"><rect id="bar-inactive-hint-right-margin" width="0" height="0" fill="#f0f"/></g>
+<g transform="translate(0,130)"><rect id="bar-inactive-hint-bottom-margin" width="0" height="0" fill="#f0f"/></g>
+<g transform="translate(0,135)"><rect id="bar-inactive-hint-left-margin" width="0" height="0" fill="#f0f"/></g>
+<g transform="translate(0,140)"><g id="bar-active-topleft"><rect width="2" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1" d="M0,0H2V2H0Z"/></g></g>
+<g transform="translate(0,146)"><g id="bar-active-top"><rect width="24" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1" d="M0,0H24V2H0Z"/></g></g>
+<g transform="translate(0,152)"><g id="bar-active-topright"><rect width="2" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1" d="M0,0H2V2H0Z"/></g></g>
+<g transform="translate(0,158)"><g id="bar-active-left"><rect width="2" height="24" fill="#000" fill-opacity="0"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1" d="M0,0H2V24H0Z"/></g></g>
+<g transform="translate(0,186)"><g id="bar-active-center"><rect width="24" height="24" fill="#000" fill-opacity="0"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1" d="M0,0H24V24H0Z"/></g></g>
+<g transform="translate(0,214)"><g id="bar-active-right"><rect width="2" height="24" fill="#000" fill-opacity="0"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1" d="M0,0H2V24H0Z"/></g></g>
+<g transform="translate(0,242)"><g id="bar-active-bottomleft"><rect width="2" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1" d="M0,0H2V2H0Z"/></g></g>
+<g transform="translate(0,248)"><g id="bar-active-bottom"><rect width="24" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1" d="M0,0H24V2H0Z"/></g></g>
+<g transform="translate(0,254)"><g id="bar-active-bottomright"><rect width="2" height="2" fill="#000" fill-opacity="0"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1" d="M0,0H2V2H0Z"/></g></g>
+<g transform="translate(0,260)"><rect id="bar-active-hint-top-margin" width="0" height="0" fill="#f0f"/></g>
+<g transform="translate(0,265)"><rect id="bar-active-hint-right-margin" width="0" height="0" fill="#f0f"/></g>
+<g transform="translate(0,270)"><rect id="bar-active-hint-bottom-margin" width="0" height="0" fill="#f0f"/></g>
+<g transform="translate(0,275)"><rect id="bar-active-hint-left-margin" width="0" height="0" fill="#f0f"/></g>
+<g transform="translate(0,280)"><rect id="hint-stretch-borders" width="4" height="4" fill="#f0f"/></g>
+<g transform="translate(0,288)"><rect id="hint-bar-size" width="6" height="6" fill="#f0f"/></g>
+</svg>

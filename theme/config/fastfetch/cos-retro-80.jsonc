@@ -1,0 +1,76 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/cos-retro-80.txt",
+    "padding": {
+      "top": 1,
+      "right": 3
+    },
+    "color": {
+      "1": "#6bd968",
+      "2": "#2f6b3a",
+      "3": "#9bf08f",
+      "4": "#ff7361",
+      "5": "#ffd35c",
+      "6": "#4fc4b8"
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "width": 12
+    },
+    "color": {
+      "keys": "#6bd968",
+      "title": "#9bf08f"
+    }
+  },
+  "modules": [
+    "title",
+    {
+      "type": "custom",
+      "format": "{##ff7361}▀▀▀▀▀▀{##ff9d4d}▀▀▀▀▀▀{##ffd35c}▀▀▀▀▀▀{##6bd968}▀▀▀▀▀▀{##4fc4b8}▀▀▀▀▀▀{#}"
+    },
+    {
+      "type": "os",
+      "key": "SISTEMA"
+    },
+    {
+      "type": "kernel",
+      "key": "KERNEL"
+    },
+    {
+      "type": "uptime",
+      "key": "LIGADO HÁ"
+    },
+    {
+      "type": "packages",
+      "key": "PACOTES"
+    },
+    {
+      "type": "shell",
+      "key": "SHELL"
+    },
+    {
+      "type": "wm",
+      "key": "JANELAS"
+    },
+    {
+      "type": "cpu",
+      "key": "CPU"
+    },
+    {
+      "type": "gpu",
+      "key": "GPU"
+    },
+    {
+      "type": "memory",
+      "key": "MEMÓRIA"
+    },
+    {
+      "type": "disk",
+      "key": "DISCO"
+    }
+  ]
+}

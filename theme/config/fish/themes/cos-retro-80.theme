@@ -1,0 +1,31 @@
+# name: 'COS Retro 80'
+fish_color_normal normal
+fish_color_command 9bf08f
+fish_color_keyword 9bf08f --bold
+fish_color_quote ff9d4d
+fish_color_redirection 4fc4b8
+fish_color_end ffd35c
+fish_color_error ff7361
+fish_color_param b9ecb0
+fish_color_option 4fc4b8
+fish_color_comment 7fb07c
+fish_color_operator 4fc4b8
+fish_color_escape ffd35c
+fish_color_autosuggestion 5f8a62
+fish_color_cwd 9bf08f
+fish_color_cwd_root ff7361
+fish_color_user 4fc4b8
+fish_color_host b9ecb0
+fish_color_host_remote ff9d4d
+fish_color_valid_path --underline
+fish_color_cancel ff7361
+fish_color_selection 07120a --background=6bd968
+fish_color_search_match --background=1c3a25
+fish_pager_color_progress 7fb07c
+fish_pager_color_prefix 9bf08f --bold
+fish_pager_color_completion b9ecb0
+fish_pager_color_description 7fb07c
+fish_pager_color_selected_background --background=6bd968
+fish_pager_color_selected_prefix 07120a
+fish_pager_color_selected_completion 07120a
+fish_pager_color_selected_description 07120a

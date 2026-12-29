@@ -1,0 +1,5 @@
+[Icon Theme]
+Name=COS Retro 80 (cursor)
+Comment=Pixel art coral, como os ponteiros de 16 bits
+Inherits=breeze_cursors
+Example=default

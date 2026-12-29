@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=COS Retro 80
+Description=Micro dos anos 80 em fósforo verde
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/cos-retro-80
+ScriptFile=/usr/share/plymouth/themes/cos-retro-80/cos-retro-80.script

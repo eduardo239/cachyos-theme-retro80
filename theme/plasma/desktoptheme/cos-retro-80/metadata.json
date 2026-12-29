@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Id": "cos-retro-80",
+        "Name": "COS Retro 80",
+        "Version": "1.0.0",
+        "License": "GPL-3.0-or-later",
+        "Description": "Linha dupla, cantos em pixel e scanlines",
+        "Authors": [
+            {
+                "Name": "COS Retro 80"
+            }
+        ],
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API": "5.0"
+}

@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Id": "COS-Retro-80",
+        "Name": "COS Retro 80 — Mesa de 1984",
+        "License": "CC-BY-SA-4.0",
+        "Authors": [
+            {
+                "Name": "COS Retro 80"
+            }
+        ]
+    }
+}
