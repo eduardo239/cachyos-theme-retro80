@@ -6,9 +6,6 @@ config="${XDG_CONFIG_HOME:-$HOME/.config}"
 if [[ "$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage)" == org.cosretro80.desktop ]]; then
     echo "O COS Retro 80 está em uso. Aplique outro tema global antes de remover." >&2; exit 1
 fi
-if [[ -f $data/cos-retro-80/steam/aplicados.json ]]; then   # antes de tudo: com o Steam aberto, para aqui
-    python3 "$(dirname "$(readlink -f "$0")")/steam/tema-steam.py" --remove
-fi
 rm -rf -- \
     "$data/plasma/look-and-feel/org.cosretro80.desktop" "$data/plasma/desktoptheme/cos-retro-80" \
     "$data/plasma/wallpapers/org.cosretro80.mesa" "$data/aurorae/themes/COSRetro80" "$data/wallpapers/COS-Retro-80" \
